@@ -1,0 +1,19 @@
+apiVersion: networking.mvn.io/v1
+kind: Ingress
+metadata:
+  name: project-kubernetes-ingress
+  namespace: ssf_tp
+spec:
+  ingressClassName: java-ig
+  rules:
+  - host: "myapp.lan"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: svc-java
+            port:
+              number: 80
+  

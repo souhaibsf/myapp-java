@@ -1,0 +1,42 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone') {
+            steps {
+                git 'https://github.com/souhaibsf/myapp1.git'
+                  }
+                        }
+         stage('test') {
+            steps {
+                
+    sh 'trivy fs .'
+                   }
+                        }
+             stage('Build') {
+            steps {
+             
+    sh 'docker build -t myapp1-java .'
+    
+                 }
+            
+                               }
+              stage('scan image') {
+            steps {
+                
+    sh 'trivy image myapp1-java'
+                  }
+                                    }
+             
+             
+             stage('push ') {
+            steps {
+                    // This step should not normally be used in your script. Consult the inline help for details.
+withDockerRegistry(credentialsId: 'indetifiantdocker') {
+     sh'docker push myapp1-java:latest' }
+                              } 
+                   
+                            }
+        
+    }
+}
